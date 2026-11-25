@@ -1,0 +1,19 @@
+cat > .dockerignore <<'EOF'
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+!**/.env.example
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.log
+linkforge_backups/
+*.sql
+*.dump
+*.bak
+*.pem
+*.key
+EOF

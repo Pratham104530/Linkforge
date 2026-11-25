@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkForge · Dashboard</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="logo">⌁</span> LinkForge</a>
+    <nav>
+      <a href="#overview" class="active">Overview</a>
+      <a href="#create">Shorten</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#links">Links</a>
+    </nav>
+    <p class="mode-note" id="modeNote"></p>
+  </aside>
+
+  <main>
+    <header class="top" id="overview">
+      <div>
+        <h1>Your links, forged and tracked</h1>
+        <p class="muted">Shorten, share and measure every URL from one place.</p>
+      </div>
+    </header>
+
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="grid-2" id="create">
+      <form class="card" id="shortenForm" novalidate>
+        <h2>Shorten a URL</h2>
+        <label for="originalUrl">Original URL</label>
+        <input id="originalUrl" name="original_url" type="url" placeholder="https://example.com/a/very/long/link" required>
+        <label for="alias">Custom alias <span class="muted">(optional)</span></label>
+        <div class="alias-row"><span id="aliasPrefix" class="prefix"></span><input id="alias" name="custom_alias" placeholder="summer-sale" maxlength="32" autocomplete="off"></div>
+        <p class="error" id="formError" role="alert"></p>
+        <button class="btn primary" type="submit" id="submitBtn">Shorten link</button>
+      </form>
+
+      <div class="card result" id="result">
+        <h2>Short link</h2>
+        <div class="empty" id="resultEmpty">Your new short link and QR code will appear here.</div>
+        <div id="resultBody" hidden>
+          <div class="copy-row">
+            <input id="resultUrl" readonly aria-label="Generated short URL">
+            <button class="btn" id="copyBtn" type="button">Copy</button>
+          </div>
+          <div class="qr-wrap">
+            <div class="qr" id="qr"></div>
+            <div>
+              <p class="muted">Scan to open the link.</p>
+              <button class="btn" id="qrDownload" type="button">Download QR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2" id="analytics">
+      <div class="card"><h2>Clicks, last 7 days</h2><div id="lineChart" class="chart"></div></div>
+      <div class="card"><h2>Top links</h2><div id="topLinks" class="bars"></div></div>
+    </section>
+
+    <section class="card" id="links">
+      <div class="table-head">
+        <h2>All links</h2>
+        <input id="search" type="search" placeholder="Search links" aria-label="Search links">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Original URL</th><th>Short URL</th><th>Created</th><th class="num">Clicks</th><th><span class="sr">Actions</span></th></tr></thead>
+          <tbody id="linksBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
