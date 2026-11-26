@@ -83,8 +83,8 @@ linkforge/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/linkforge-url-shortener.git
-cd linkforge-url-shortener
+git clone https://github.com/Pratham104530/Linkforge.git
+cd linkforge
 ```
 
 ### 2. Configure environment variables
