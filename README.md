@@ -113,6 +113,10 @@ sudo docker compose --env-file ./backend/.env ps
 
 Visit: http://localhost:8080
 
+This URL is for local deployment only.
+For public access, deploy LinkForge to a cloud server
+and use its public IP address or domain name.
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
